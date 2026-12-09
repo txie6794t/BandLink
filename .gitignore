@@ -1,0 +1,50 @@
+# --- Secrets: auth key, pulled Mi Fitness logs ---
+secrets/
+local.properties
+*.authkey
+authkey*.txt
+
+# --- Upstream source checkouts for reference only (separate git repos) ---
+reference/
+
+# --- Gradle cache for this project (set by tools/gradle.ps1) ---
+.gradle-home/
+
+# --- Built APKs to install on the phone ---
+dist/
+
+# --- Logs / captures (may contain MAC, account IDs, keys) ---
+*.log
+*.btsnoop
+btsnoop_hci*
+*.pcap
+*.pcapng
+
+# --- Android / Gradle ---
+.gradle/
+.kotlin/
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+
+# --- OS ---
+Thumbs.db
+.DS_Store
+
+# --- Python ---
+__pycache__/
+
+# --- Local toolchains (Node.js + aiot-toolkit for band apps) ---
+.tools/
+node_modules/

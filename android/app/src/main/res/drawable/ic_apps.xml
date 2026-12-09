@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Line icon drawn for BandLink (own artwork): four app tiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M6,4h2a2,2 0,0 1,2 2v2a2,2 0,0 1,-2 2h-2a2,2 0,0 1,-2 -2v-2a2,2 0,0 1,2 -2z M16,4h2a2,2 0,0 1,2 2v2a2,2 0,0 1,-2 2h-2a2,2 0,0 1,-2 -2v-2a2,2 0,0 1,2 -2z M6,14h2a2,2 0,0 1,2 2v2a2,2 0,0 1,-2 2h-2a2,2 0,0 1,-2 -2v-2a2,2 0,0 1,2 -2z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.7" />
+    <path
+        android:fillColor="#FFD71921"
+        android:pathData="M17,14a3,3 0,1 1,0 6a3,3 0,1 1,0 -6z" />
+</vector>

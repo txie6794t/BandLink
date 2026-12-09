@@ -1,0 +1,64 @@
+// Ported from Gadgetbridge (AGPL-3.0): GBProtobufGenerator/src/main/proto/xiaomi/wear_thirdparty_app.proto
+// Upstream commit e5507037086e5dd7388a47f731f8ed80f03a1823 (2026-11-29). Changed: java_package, comments
+// (meanings of 20/6, 20/7, 20/9 found by analysing the official app's protocol handling).
+// Upstream copyright:
+//   Copyright (C) the Gadgetbridge contributors
+//   Part of Gadgetbridge, licensed under the GNU AGPL v3 or later (see LICENSE).
+syntax = "proto2";
+package xiaomi;
+option java_package = "tw.bandlink.proto.xiaomi";
+option java_multiple_files = true;
+
+message Rpk{
+  optional RpkList rpkList = 1;
+
+  optional RpkInfo rpkInfo = 2;
+  // 20, 3 delete; 20, 6 band asks whether the phone-side app {id, fingerprint} is there
+  optional RpkInfoList rpkDel = 5;
+
+  optional RpkInstallStart rpkInstallStart = 3;
+
+  // 20, 4 - launch the wear app before messaging it; band answers 20, 6 with rpkDel set to the app
+  optional RpkLaunch rpkLaunch = 6;
+  // 20, 7 - phone-side app status (GB: "session end"); the answer to 20, 6
+  optional RpkSessionEnd rpkSessionEnd = 8;
+  // 20, 8 - message for the wear app; 20, 9 - message from the wear app (same layout)
+  optional RpkMessage rpkMessage = 9;
+}
+
+message RpkLaunch {
+  optional RpkInfoList app = 1; // id + sha from the rpk list
+  optional string wearPackage = 2; // package of the app on the band; the band also accepts the rpk id
+}
+
+message RpkSessionEnd {
+  optional RpkInfoList app = 1;
+  optional uint32 unknown2 = 2; // status: 1 connected, 2 installed but not connected, 3 not installed
+}
+
+message RpkMessage {
+  optional RpkInfoList app = 1;
+  optional bytes payload = 2;
+}
+
+message RpkList {
+  repeated RpkInfoList rpkInfo = 1;
+}
+
+message RpkInfo {
+  optional string id = 1;
+  optional uint32 size = 3;
+  optional uint32 unknown2 = 2; // 0
+}
+
+message RpkInfoList {
+  optional string id = 1;
+  optional string name = 5;
+  optional bytes sha = 2; // signing fingerprint the band expects for the phone-side app
+  optional uint32 unknown3 = 3; // version code
+  optional uint32 unknown4 = 4;
+}
+
+message RpkInstallStart {
+  optional uint32 cmd = 1;
+}

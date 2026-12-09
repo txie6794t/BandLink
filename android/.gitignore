@@ -1,0 +1,32 @@
+# Secrets / machine-specific
+local.properties
+*.authkey
+authkey*.txt
+
+# Build
+.gradle/
+.kotlin/
+build/
+*/build/
+captures/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+build-log.txt
+
+# Logs / captures (may contain MAC, keys)
+*.log
+btsnoop_hci*
+*.pcap
+*.pcapng
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DragSort: translation a row is animating to -->
+    <item name="drag_target" type="id" />
+</resources>

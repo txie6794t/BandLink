@@ -1,0 +1,27 @@
+// Ported from Gadgetbridge (AGPL-3.0): GBProtobufGenerator/src/main/proto/xiaomi/wear_calendar.proto
+// Upstream commit e5507037086e5dd7388a47f731f8ed80f03a1823 (2026-11-29). Only java_package changed.
+// Upstream copyright:
+//   Copyright (C) the Gadgetbridge contributors
+//   Part of Gadgetbridge, licensed under the GNU AGPL v3 or later (see LICENSE).
+syntax = "proto2";
+package xiaomi;
+option java_package = "tw.bandlink.proto.xiaomi";
+option java_multiple_files = true;
+
+message Calendar {
+  optional CalendarInfo.List calendarSync = 2;
+}
+
+message CalendarInfo {
+  message List {
+    repeated CalendarInfo event = 1;
+    optional bool disabled = 2;
+  }
+  optional string title = 1;
+  optional string description = 2;
+  optional string location = 3;
+  optional uint32 start = 4; // unix epoch sec
+  optional uint32 end = 5; // unix epoch sec
+  optional bool allDay = 6;
+  optional uint32 notifyMinutesBefore = 7;
+}
