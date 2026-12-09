@@ -26,21 +26,13 @@ public class FaceRendererTest {
     }
 
     @Test
-    public void wordsFaceGetsHeartThresholds() throws Exception {
-        final byte[] face = Files.readAllBytes(Paths.get("src/main/assets/watchfaces/917000178.bin"));
-        assertTrue(count(face, HeartZones.AEROBIC_PLACEHOLDER) >= 1);
+    public void replaceIsNoOpWithoutPlaceholders() throws Exception {
+        // Since 8.5 the word clocks show battery dots, so no bundled face carries the heart placeholders.
+        final byte[] face = Files.readAllBytes(Paths.get("src/main/assets/watchfaces/917000211.bin"));
+        assertEquals(0, count(face, HeartZones.AEROBIC_PLACEHOLDER));
         final byte[] out = FaceRenderer.replaceListValues(face,
                 new int[]{HeartZones.AEROBIC_PLACEHOLDER, HeartZones.ANAEROBIC_PLACEHOLDER}, new int[]{132, 151});
-        assertEquals(face.length, out.length);
-        assertEquals(0, count(out, HeartZones.AEROBIC_PLACEHOLDER));
-        assertEquals(0, count(out, HeartZones.ANAEROBIC_PLACEHOLDER));
-        int diff = 0;
-        for (int i = 0; i < face.length; i++) {
-            if (face[i] != out[i]) {
-                diff++;
-            }
-        }
-        assertTrue("only the two thresholds change", diff > 0 && diff <= 4);
+        assertTrue(java.util.Arrays.equals(face, out));
     }
 
     @Test

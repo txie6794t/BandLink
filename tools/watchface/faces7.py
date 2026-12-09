@@ -224,20 +224,6 @@ def progress(x, y, src, steps, make):
     return ImageList(x, y, src, [(v, make(v / 100)) for v in vals])
 
 
-def zone_dots(y, r=6, gap=34, off=(60, 60, 60, 255), on=RED):
-    """Heart-zone lights (rest / aerobic / anaerobic), thresholds patched by the app."""
-    from faces6 import HR_AEROBIC_PLACEHOLDER as A, HR_ANAEROBIC_PLACEHOLDER as N
-    dw = 2 * r + 2 * gap
-
-    def zone(n):
-        L = Layer(dw, 2 * r)
-        for k in range(3):
-            L.circle(r + k * gap, r, r, fill=on if k < n else off)
-        return L.done()
-
-    return ImageList(centered_x(dw), y, "heart", [(0, zone(0)), (1, zone(1)), (A, zone(2)), (N, zone(3))])
-
-
 # ================================================================ 經典: Chinese word clock
 
 ZH_GRID = ["現在是凌晨零",
@@ -326,12 +312,13 @@ def f_words_zh():
            smart_list(0, hy0, "hour", range(24), h12, hour),
            smart_list(0, my0, "minute", range(60), lambda m: m, minute)]
     els += date_line(40, 22, GREY, 400, week=WEEK_ZH, wcolor=GREY)
-    els.append(zone_dots(gy + 9 * rh + 18))
-    return (Face(_id(179), "字鐘", els), "經典",
+    from faces6 import battery_dots
+    els.append(battery_dots(gy + 9 * rh + 18))
+    return (Face(_id(212), "字鐘", els), "經典",
             "中文文字鐘：亮起來的字由左到右、由上到下讀就是時間，例如「現在是上午十點零八分」。格子裡只有時間會用到的字。",
             [["白字", "時段與小時（凌晨／上午／中午／下午／晚上，十二小時制）"],
              ["紅字", "分鐘：整點是「整」，01–09 分是「零○分」，其他是「○十○分」"],
-             ["下面三個點", "心率區間：休息／有氧／無氧"], ["上方", "月-日與星期"]])
+             ["下面四個點", "電量：每 25% 一顆（76% 以上四顆全亮）"], ["上方", "月-日與星期"]])
 
 
 # ================================================================ 字體

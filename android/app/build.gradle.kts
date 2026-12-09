@@ -15,8 +15,8 @@ android {
         applicationId = "tw.bandlink"
         minSdk = 31
         targetSdk = 36
-        versionCode = 29
-        versionName = "8.4"
+        versionCode = 30
+        versionName = "8.5"
     }
 
     compileOptions {

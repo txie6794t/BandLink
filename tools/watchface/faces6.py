@@ -389,6 +389,19 @@ WORDS_TENS = {"OCLOCK": (6, 0, 6), "OH": (7, 0, 2), "TEN": (7, 2, 3), "FORTY": (
 HR_AEROBIC_PLACEHOLDER, HR_ANAEROBIC_PLACEHOLDER = 60001, 60002
 
 
+def battery_dots(y, r=6, gap=26, off=(60, 60, 60, 255), on=RED):
+    """Four battery lights: one per 25 %, at least one lit (1-25 % one, 76-100 % all four)."""
+    dw = 2 * r + 3 * gap
+
+    def dots(n):
+        L = Layer(dw, 2 * r)
+        for k in range(4):
+            L.circle(r + k * gap, r, r, fill=on if k < n else off)
+        return L.done()
+
+    return ImageList(centered_x(dw), y, "battery", [(0, dots(1)), (26, dots(2)), (51, dots(3)), (76, dots(4))])
+
+
 def words_minute(m):
     """(tens word or None, word for a slot row or None): 0 OCLOCK, 7 OH SEVEN, 13 THIRTEEN, 42 FORTY TWO."""
     if m == 0:
@@ -475,28 +488,13 @@ def f_words():
     els.append(smart_list(0, sy0, "minute", range(60), lambda m: m, slots))
     els += date_line(42, 3.2)
 
-    # Heart-rate zone lights under the grid: rest, aerobic, anaerobic, lit up to the current zone.
-    # The two thresholds are placeholders the app replaces with the wearer's own (HeartZones) before
-    # installing; left unpatched they are never reached, so only "rest" lights.
-    dot_r, dot_gap = 6, 34
-    dw = 2 * dot_r + 2 * dot_gap
-
-    def zone(n):
-        L = Layer(dw, 2 * dot_r)
-        for k in range(3):
-            L.circle(dot_r + k * dot_gap, dot_r, dot_r, fill=RED if k < n else (60, 60, 60, 255))
-        return L.done()
-
-    dy = sy1 + 16
-    els.append(ImageList(centered_x(dw), dy, "heart",
-                         [(0, zone(0)), (1, zone(1)), (HR_AEROBIC_PLACEHOLDER, zone(2)),
-                          (HR_ANAEROBIC_PLACEHOLDER, zone(3))]))
-    return (Face(_id(178), "Words", els), CATS["classic"],
+    els.append(battery_dots(sy1 + 16))
+    return (Face(_id(211), "Words", els), CATS["classic"],
             "文字鐘：亮起來的英文字由上到下讀就是時間，精確到分鐘，例如 IT IS TWO FORTY EIGHT。",
             [["IT IS ＋白字", "小時（12 小時制）"],
              ["紅字", "分鐘：十位一個字、個位在下面另一排（OCLOCK = 整點，OH FIVE = 05 分，THIRTEEN = 13 分）"],
              ["最下面三排", "其中一排亮的是分鐘的個位（或 11–19），每分鐘換位置；另外兩排暗的是干擾用的數字"],
-             ["下面三個點", "心率區間：休息／有氧／無氧，到哪一區就亮到哪一顆（閾值照「個人資料」的生日算）"],
+             ["下面四個點", "電量：每 25% 一顆（76% 以上四顆全亮）"],
              ["上方", "月-日與星期"]])
 
 
